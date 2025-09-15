@@ -6,21 +6,7 @@
 // permission of the copyright holders.  If you encounter this file and do not have
 // permission, please contact the copyright holders and delete this file.
 //
-// Changelog:
-// v1.0 - 从Power Automate工作流转换而来。
-// v1.1 - 新增城市省份匹配功能，自动匹配省份名称与城市名。
-// v1.2 - 对于city字段为省或自治区名称的，返回省会或自治区首府名称。
-// v1.3 - 修复了部分城市/省份名称匹配问题。
-// v1.4 - 活动规模将会用图标表示
-// v1.6 - 修改规模图标逻辑
-// v1.7 - 其它地级市未能匹配到时先匹配台湾省再匹配其它省/区/市
-// v1.8 - 外链条目添加创建词条链接
-// v1.9 - 转换为node.js，未编写推送程序，只能dry-run。
-//
-// 环境变量一览（制表符分隔的列表）：
-// FEC_API_KEY	FurryEventsChina的API密钥
-// WIKIFUR_USERNAME	WikiFur的用户名
-// WIKIFUR_PASSWORD	WikiFur的密码
+// Convert from json data from FurryEventChina site to Wikitext used in WikiFur Chinese.
 
 require('dotenv').config();
 

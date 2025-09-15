@@ -1,20 +1,28 @@
 {
-  "name": "wikifur-zh-event-update",
-  "version": "1.9",
-  "description": "自动从FurryEventsChina获取数据，生成WikiText活动列表，并推送给WikiFur中文版。",
-  "main": "parse.js",
-  "scripts": {
-    "test-conn": "node api.js",
-    "dry-run": "node parse.js",
-    "push" : "echo Coming soon!",
-    "start": "echo 'Usage: npm run <test-conn|dry-run|push>'"
-  },
-  "dependencies": {
-    "province-city-china": "^7.1.0",
-    "nodemw": "^0.18.1",
-    "dotenv": "^16.3.1"
-  },
-  "keywords": ["wikifur", "furry", "events", "MediaWiki", "automation", "wikibot"],
-  "author": "Xie Youtian <https://zh.wikifur.com/wiki/User:Xiedada>",
-  "license": "proprietary"
+    "name": "wikifur-zh-event-update",
+    "version": "1.9",
+    "description": "自动从FurryEventsChina获取数据，生成WikiText活动列表，并推送给WikiFur中文版。",
+    "main": "parse.js",
+    "scripts": {
+        "test-conn": "node api.js",
+        "dry-run": "node parse.js",
+        "test-mw": "node push.js --dry-run",
+        "push": "node push.js",
+        "start": "echo 'Usage: npm run <test-conn|dry-run|test-mw|push>'"
+    },
+    "dependencies": {
+        "province-city-china": "^7.1.0",
+        "nodemw": "^0.18.1",
+        "dotenv": "^16.3.1"
+    },
+    "keywords": [
+        "wikifur",
+        "furry",
+        "events",
+        "MediaWiki",
+        "automation",
+        "wikibot"
+    ],
+    "author": "Xie Youtian <https://zh.wikifur.com/wiki/User:Xiedada>",
+    "license": "proprietary"
 }
