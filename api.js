@@ -1,7 +1,14 @@
+// Copyright (c) 2025 Xie Youtian. All Rights Reserved.
+// 
+// This source code is protected under international copyright law.  All rights
+// reserved and protected by the copyright holders.
+// This file is confidential and only available to authorized individuals with the
+// permission of the copyright holders.  If you encounter this file and do not have
+// permission, please contact the copyright holders and delete this file.
 
+require('dotenv').config();
 
 async function GetData(APIToken) {
-    // const APIToken = '0d2fb9a0eb5bc310e2790669da1c26560ec7f22c096d918454c5036fec008c01';
 
     try {
         const response = await fetch(
@@ -26,10 +33,12 @@ async function GetData(APIToken) {
     }
 }
 
+module.exports = { GetData };
+
 function main() {
-    GetData('0d2fb9a0eb5bc310e2790669da1c26560ec7f22c096d918454c5036fec008c01')
+    GetData(process.env.FEC_API_KEY)
         .then(data => {
-            console.log("Successfully obtained data: ", data['data'].length);
+            console.log("成功从FEC获取数据，一共", data['data'].length, "条。");
         })
         .catch(error => {
             console.log(error);
