@@ -1,5 +1,7 @@
 # 从 FurryEventsChina 同步活动信息到 WikiFur 中文版的机器人
 
+[For English README, click here.](README.en.md)
+
 一个用于将 FurryEventsChina（furrycons.cn / FEC）活动数据抓取并转换为 MediaWiki 文本，推送到 WikiFur 中文版对应模板（Template:Events）的自动化工具。
 
 更改记录请见 CHANGELOG。
