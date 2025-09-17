@@ -15,7 +15,7 @@ const { data, province, city, area, town } = require('province-city-china/data')
 // const province = province;
 // const city = city;
 
-const { GetData } = require('./api.js'); // 注意路径可能需要调整
+const { GetData } = require('./api.js'); 
 
 function ParseData(events) {
     const now = new Date();
@@ -108,6 +108,9 @@ function ParseData(events) {
 
     return output.join('\n');
 }
+
+module.exports = { ParseData };
+
 
 function main(){
     GetData(process.env.FEC_API_KEY)

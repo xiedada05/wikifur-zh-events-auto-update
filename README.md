@@ -1,22 +1,22 @@
-# 从 FurryEventsChina 同步活动信息到 WikiFur 中文版的机器人
+# 从 FurryConsChina 同步活动信息到 WikiFur 中文版的机器人
 
 [For English README, click here.](README.en.md)
 
-一个用于将 FurryEventsChina（furrycons.cn / FEC）活动数据抓取并转换为 MediaWiki 文本，推送到 WikiFur 中文版对应模板（Template:Events）的自动化工具。
+一个用于将 [FurryConsChina（furrycons.cn / FCC）](https://www.furrycons.cn/)活动数据抓取并转换为 MediaWiki 文本，推送到 WikiFur 中文版对应模板（[模板:Events](https://zh.wikifur.com/wiki/Template:Events)）的自动化工具。
 
-更改记录请见 CHANGELOG。
+更改记录请见 [CHANGELOG](CHANGELOG)。
 
 ## 功能
 
-- 从 FurryEventsChina 获取活动数据并生成 WikiText 活动列表
-- 支持本地预览（dry-run）与直接推送到 WikiFur（push）
-- 可与 cron、systemd.timer 或 Windows 任务计划结合实现定时同步
+- 从 FurryConsChina 获取活动数据并生成 WikiText 活动列表
+- 支持本地预览（get-wt）与直接推送到 WikiFur（push）
+- 可与 cron、systemd.timer 或 Windows 任务计划等工具结合实现定时同步
 
 ## 依赖与要求
 
 - Node.js（推荐 LTS 版本）
 - npm
-- FEC API 密钥（FEC_API_KEY）
+- FCC API 密钥（FEC_API_KEY）
 - WikiFur 登录凭据（WIKIFUR_USERNAME / WIKIFUR_PASSWORD）
 
 ## 安装
@@ -39,7 +39,7 @@
 在项目根目录创建 `.env` 文件，示例：
 
 ```env
-# FurryEventsChina (furrycons.cn) 的 API 密钥
+# FurryConsChina (furrycons.cn) 的 API 密钥
 FEC_API_KEY=your_fec_api_key_here
 
 # WikiFur 的登录凭据
@@ -53,12 +53,12 @@ WIKIFUR_PASSWORD=your_wikifur_password
 
 ## 使用
 
-常用 npm 命令：
+`npm` 命令：
 
-- npm run test-conn  # 测试与 FEC 的连通性及 API 凭证
-- npm run dry-run    # 生成 WikiText 并输出到控制台（不推送）
-- npm run test-mw    # 测试与 WikiFur 的连通性及登录凭证
-- npm run push       # 将生成的 WikiText 推送到 WikiFur
+- `npm run test-fcc`   测试与 FCC 的连通性及 API 凭证
+- `npm run get-wt`     生成 WikiText 并输出到控制台（不推送）
+- `npm run dry`        测试与 WikiFur 的连通性以及登录凭据（成功时只输出“`Error: In dry-run mode`”）
+- `npm run push`       将生成的 WikiText 推送到 WikiFur （成功时无输出）
 
 ## 定时运行
 

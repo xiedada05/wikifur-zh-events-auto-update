@@ -1,43 +1,44 @@
-# Bot for Syncing Event Information from FurryEventsChina to WikiFur Chinese
+# A bot for syncing event information from FurryConsChina to the Chinese version of WikiFur
 
-An automation tool for scraping event data from FurryEventsChina (furrycons.cn / FEC), converting it to MediaWiki text, and pushing it to the corresponding template (Template:Events) on WikiFur Chinese.
+An automated tool for scraping event data from [FurryConsChina (furrycons.cn / FCC)](https://www.furrycons.cn/) and converting it into MediaWiki text, then pushing it to the corresponding template ([Template:Events](https://zh.wikifur.com/wiki/Template:Events)) on the Chinese version of WikiFur.
 
-For change history, please see CHANGELOG.
+For change records, please see [CHANGELOG](CHANGELOG).
 
 ## Features
 
-- Fetch event data from FurryEventsChina and generate WikiText event list
-- Support local preview (dry-run) and direct push to WikiFur (push)
-- Can be combined with cron, systemd.timer, or Windows Task Scheduler for scheduled synchronization
+*   Fetch event data from FurryConsChina and generate a WikiText event list
+*   Supports local preview (get-wt) and direct push to WikiFur (push)
+*   Can be integrated with tools like cron, systemd.timer, or Windows Task Scheduler for scheduled synchronization
 
 ## Dependencies and Requirements
 
-- Node.js (LTS version recommended)
-- npm
-- FEC API Key (FEC_API_KEY)
-- WikiFur login credentials (WIKIFUR_USERNAME / WIKIFUR_PASSWORD)
+*   Node.js (LTS version recommended)
+*   npm
+*   FCC API key (FEC\_API\_KEY)
+*   WikiFur login credentials (WIKIFUR\_USERNAME / WIKIFUR\_PASSWORD)
 
 ## Installation
 
-1. Clone the repository and enter the project root directory:
-
+1.  Clone the repository and navigate to the project root directory:
+    
     ```bash
     git clone <repo-url>
     cd wikifur-zh-events-update
     ```
-
-2. Install dependencies:
-
+    
+2.  Install dependencies:
+    
     ```bash
     npm install
     ```
+    
 
 ## Configuration (.env)
 
-Create an `.env` file in the project root directory, example:
+Create a `.env` file in the project root directory, example:
 
 ```env
-# API key for FurryEventsChina (furrycons.cn)
+# FurryConsChina (furrycons.cn) API keys
 FEC_API_KEY=your_fec_api_key_here
 
 # WikiFur login credentials
@@ -45,33 +46,34 @@ WIKIFUR_USERNAME=your_wikifur_username
 WIKIFUR_PASSWORD=your_wikifur_password
 ```
 
-Notes:
-- Replace example values with real credentials, do not add quotes around values.
-- Never commit `.env` to version control (must be ignored in .gitignore).
+Note:
+
+*   Replace the example values with actual credentials, do not add quotes around the values.
+*   Never commit `.env` to version control (must be ignored in .gitignore).
 
 ## Usage
 
-Common npm commands:
+`npm` command:
 
-- npm run test-conn  # Test connectivity and API credentials with FEC
-- npm run dry-run    # Generate WikiText and output to console (no push)
-- npm run test-mw    # Test connectivity and login credentials with WikiFur
-- npm run push       # Push generated WikiText to WikiFur
+*   `npm run test-fcc` to test connectivity with FCC and API credentials
+*   `npm run get-wt` generates WikiText and outputs to console (no push)
+*   `npm run dry` tests connectivity with WikiFur and login credentials (only "`Error: In dry-run mode`" will be shown on success)
+*   `npm run push` pushes generated WikiText to WikiFur (no output on success)
 
-## Scheduled Running
+## Run on schedule
 
-The project can be added as a script to system scheduled tasks:
+The project can be added to the system's scheduled tasks as a script:
 
-- cron (Linux) or systemd.timer: Execute npm run push in scheduled tasks
-- Windows Task Scheduler: Create a scheduled task that runs npm run push with the project root as working directory
+*   cron or systemd.timer (Linux): Execute npm run push in the scheduled task
+*   Windows Task Scheduler: Create a scheduled task with the project root as the working directory and execute npm run push
 
-Ensure `.env` is available in the runtime environment, or configure credentials in system-level environment variables.
+Ensure the `.env` file in the runtime environment is available, or configure the corresponding credentials in the system-level environment variables.
 
-## Notes and Security
+## Precautions and Safety
 
-- All credentials are considered sensitive information, never push them to public repositories.
-- Recommended to create a Wiki bot account with minimal permissions for running this tool.
-- Use key management or CI/CD secrets storage in production environments for better security.
+*   All credentials are considered sensitive information and should never be pushed to public repositories.
+*   It is recommended to create a minimal-permission Wiki bot account for the user running this tool.
+*   Use key management or CI/CD secret storage in production environments to enhance security.
 
 ## Copyright Notice
 
@@ -81,4 +83,4 @@ Ensure `.env` is available in the runtime environment, or configure credentials 
 
 ## Other
 
-For more information or questions, please refer to other documentation in the project (such as CHANGELOG, source code
+For more information or questions, please refer to other documentation in the project (such as CHANGELOG, source code comments).
