@@ -11,49 +11,7 @@
 require('dotenv').config();
 
 const { GetData } = require('./api.js');
-
-
-function FullCityName(cityName) {
-    const taiwanProvinceCitiesSC = require('./twProvince.json');
-    const { data, province, city, area, town } = require('province-city-china/data');
-
-    
-
-    // 直辖市或特别行政区，Magic number, 神奇吧！
-    const DIRECTLY_GOVERNED = ["11", "12", "31", "50", "81", "82"];
-
-    // 优先匹配地级市，希望这个字段里面，“吉林”指吉林市而非吉林省😂
-    const mainlandCity = city.find(c => c.name.startsWith(cityName));
-    if (mainlandCity) {
-        const mainlandCityProvince = province.find(p => p.province.startsWith(mainlandCity.province));
-        return `${mainlandCityProvince.name} ${mainlandCity.name}`;
-    }
-
-    // 匹配区、县、县级市
-    const mainlandCounty = area.find(a => a.name.startsWith(cityName));
-    if (mainlandCounty) {
-        if (mainlandCounty.name.endsWith("区") && !DIRECTLY_GOVERNED.includes(mainlandCounty.province)) 
-            return `${province.find(p => p.province === mainlandCounty.province).name} ${city.find(c => c.city === mainlandCounty.city && c.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
-        else
-            return `${province.find(p => p.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
-    }
-
-    // 匹配台湾省县市
-    const taiwanCity = taiwanProvinceCitiesSC.find(c => c.CityName.startsWith(cityName));
-    if (taiwanCity) {
-        return `台湾省 ${taiwanCity.CityName}`;
-    }
-
-    // 匹配省级行政区
-    const mainlandProvince = province.find(p => p.name.startsWith(cityName));
-    if (mainlandProvince) {
-        return DIRECTLY_GOVERNED.includes(mainlandProvince.province)
-            ? mainlandProvince.name
-            : `${mainlandProvince.name} ${city.find(c => c.province === province.province && c.city === "01").name}`; //自动使用省会
-    }
-    return `<span style="color:red">${cityName}</span>`;
-}
-
+const { FullCityName } = require('./fullcityname.js');
 
 function ParseData(events) {
     const now = new Date();
