@@ -1,6 +1,6 @@
 {
     "name": "wikifur-zh-event-update",
-    "version": "1.9",
+    "version": "1.10",
     "description": "自动从FurryEventsChina获取数据，生成WikiText活动列表，并推送给WikiFur中文版。",
     "main": "parse.js",
     "scripts": {
