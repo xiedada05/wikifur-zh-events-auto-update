@@ -10,12 +10,50 @@
 
 require('dotenv').config();
 
-const taiwanProvinceCitiesSC = require('./twProvince.json');
-const { data, province, city, area, town } = require('province-city-china/data');
-// const province = province;
-// const city = city;
+const { GetData } = require('./api.js');
 
-const { GetData } = require('./api.js'); 
+
+function FullCityName(cityName) {
+    const taiwanProvinceCitiesSC = require('./twProvince.json');
+    const { data, province, city, area, town } = require('province-city-china/data');
+
+    
+
+    // 直辖市或特别行政区，Magic number, 神奇吧！
+    const DIRECTLY_GOVERNED = ["11", "12", "31", "50", "81", "82"];
+
+    // 优先匹配地级市，希望这个字段里面，“吉林”指吉林市而非吉林省😂
+    const mainlandCity = city.find(c => c.name.startsWith(cityName));
+    if (mainlandCity) {
+        const mainlandCityProvince = province.find(p => p.province.startsWith(mainlandCity.province));
+        return `${mainlandCityProvince.name} ${mainlandCity.name}`;
+    }
+
+    // 匹配区、县、县级市
+    const mainlandCounty = area.find(a => a.name.startsWith(cityName));
+    if (mainlandCounty) {
+        if (mainlandCounty.name.endsWith("区") && !DIRECTLY_GOVERNED.includes(mainlandCounty.province)) 
+            return `${province.find(p => p.province === mainlandCounty.province).name} ${city.find(c => c.city === mainlandCounty.city && c.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
+        else
+            return `${province.find(p => p.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
+    }
+
+    // 匹配台湾省县市
+    const taiwanCity = taiwanProvinceCitiesSC.find(c => c.CityName.startsWith(cityName));
+    if (taiwanCity) {
+        return `台湾省 ${taiwanCity.CityName}`;
+    }
+
+    // 匹配省级行政区
+    const mainlandProvince = province.find(p => p.name.startsWith(cityName));
+    if (mainlandProvince) {
+        return DIRECTLY_GOVERNED.includes(mainlandProvince.province)
+            ? mainlandProvince.name
+            : `${mainlandProvince.name} ${city.find(c => c.province === province.province && c.city === "01").name}`; //自动使用省会
+    }
+    return `<span style="color:red">${cityName}</span>`;
+}
+
 
 function ParseData(events) {
     const now = new Date();
@@ -46,49 +84,7 @@ function ParseData(events) {
         const daysDiff = Math.ceil((start - now) / 864e5);
         const style = daysDiff <= 7 ? ' style="font-weight: bold;"' : '';
 
-        // const city = (function (cityName) {
-        //     var result = province.find(province => province.name.startsWith(cityName)); // 匹配特别行政区、直辖市或省份
-        //     if (typeof result != "undefined"){
-        //         if (["11","12","31","50","81","82"].includes(result.province))return result.name; // 如果是直辖市、港澳特别行政区，直接返回全称
-        //         else return result.name + " " + city.find(city => result.province === city.province && city.city === "01").name; // 否则返回省会或自治区首府
-        //     }
-        //     else result = city.find(city => city.name.startsWith(cityName)); //  匹配其它城市
-        //     if (typeof result != "undefined") return province.find(province => result.province === province.province).name + " " + result.name;
-        //     else result = taiwanProvinceCitiesSC.find(city => city.CityName.startsWith(cityName)); //  匹配台湾省
-        //     if (typeof result != "undefined") return "台湾省 " + result.CityName;
-        //     else return '<span style="color:red">' + cityName + "</span>";
-        // })(event.city);
-
-        const currentCity = (function (cityName) {
-            // 直辖市或特别行政区，Magic number, 神奇吧！
-            const DIRECTLY_GOVERNED = ["11","12","31","50","81","82"];
-
-            // 优先匹配地级市，希望这个字段里面，“吉林”指吉林市而非吉林省😂
-            const mainlandCity = city.find(c => c.name.startsWith(cityName));
-            if (mainlandCity) {
-                const mainlandCityProvince = province.find(p => p.province.startsWith(mainlandCity.province));
-                return `${mainlandCityProvince.name} ${mainlandCity.name}`;
-            }
-
-            // 匹配台湾省
-            const taiwanCity = taiwanProvinceCitiesSC.find(c => c.CityName.startsWith(cityName));
-            if (taiwanCity) {
-                return `台湾省 ${taiwanCity.CityName}`;
-            }
-
-            // 匹配省级行政区
-            const mainlandProvince = province.find(p => p.name.startsWith(cityName));
-            if (mainlandProvince) {
-                return DIRECTLY_GOVERNED.includes(mainlandProvince.province)
-                    ? mainlandProvince.name
-                    : `${mainlandProvince.name} ${city.find(c => c.province === province.province && c.city === "01").name}`; //自动使用省会
-            }
-
-
-
-
-            return `<span style="color:red">${cityName}</span>`;
-        })(event.city);
+        const currentCity = FullCityName(event.city);
 
         const dateRange = start.getFullYear() === end.getFullYear()
             ? `${formatDate(start)}-${formatDate(end)}`
@@ -96,10 +92,10 @@ function ParseData(events) {
 
 
         const linkText =
-                event.name.includes(event.organization.name) || event.name.includes(":") || event.name.includes("：")
-            ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [${event.cnUrl} ${event.name}] [[${event.organization.name}|(+)]]}}`
-            : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [${event.cnUrl} ${event.organization.name}：${event.name}] [[${event.organization.name}|(+)]] }}`
-            // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
+            event.name.includes(event.organization.name) || event.name.includes(":") || event.name.includes("：")
+                ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [${event.cnUrl} ${event.name}] [[${event.organization.name}|(+)]]}}`
+                : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [${event.cnUrl} ${event.organization.name}：${event.name}] [[${event.organization.name}|(+)]] }}`
+        // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
 
         const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|36px|link=|${scaleLabel[event.scale]}]]</span>`;
 
@@ -112,7 +108,7 @@ function ParseData(events) {
 module.exports = { ParseData };
 
 
-function main(){
+function main() {
     GetData(process.env.FEC_API_KEY)
         .then(data => {
             var wikitext = ParseData(data.data);
@@ -123,6 +119,6 @@ function main(){
         });
 }
 
-if (require.main===module){
+if (require.main === module) {
     main();
 }
