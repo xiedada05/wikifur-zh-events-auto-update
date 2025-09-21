@@ -18,7 +18,7 @@ function ParseData(events) {
     const output = ['<!-- Powered by Node.js with multiple packages -->'];
     const yearSet = new Set();
     const { data, province, city, area, town } = require('province-city-china/data');
-    const formatDate = date => `${date.getMonth() + 1}月${date.getDate()}日`;
+    const formatDate = date => `${date.getUTCMonth() + 1}月${date.getUTCDate()}日`;
     const scaleLabel = {
         "cosy": "不足100人（平平淡淡才是真）",
         "small": "100-500人（不少不多）",
@@ -33,7 +33,7 @@ function ParseData(events) {
         const end = new Date(event.endDate);
         [start, end].forEach(d => d.setHours(d.getHours() + 8));
 
-        const year = start.getFullYear();
+        const year = start.getUTCFullYear();
         if (!yearSet.has(year)) {
             yearSet.add(year);
             output.push(`=== ${year} ===`);
@@ -44,10 +44,9 @@ function ParseData(events) {
 
         const currentCity = FullCityName(event.city);
 
-        const dateRange = start.getFullYear() === end.getFullYear()
+        const dateRange = (start.getUTCMonth() === end.getUTCMonth() && start.getUTCDate() === end.getUTCDate() && start.getUTCFullYear() === end.getUTCFullYear()) ? `${formatDate(start)}` : (start.getUTCFullYear() === end.getUTCFullYear()
             ? `${formatDate(start)}-${formatDate(end)}`
-            : `${formatDate(start)}-${end.getFullYear()}年${formatDate(end)}`;
-
+            : `${formatDate(start)}-${end.getUTCFullYear()}年${formatDate(end)}`);
 
         const linkText =
             event.name.includes(event.organization.name) || event.name.includes(":") || event.name.includes("：")
