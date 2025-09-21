@@ -10,7 +10,7 @@
 
 require('dotenv').config();
 
-const taiwanProvinceCitiesSC = require('./twProvince.json');
+const taiwanProvinceCitiesSC = require('./twprovince.json');
 const { data, province, city, area, town } = require('province-city-china/data');
 // const province = province;
 // const city = city;
