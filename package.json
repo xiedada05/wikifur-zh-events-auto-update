@@ -12,7 +12,7 @@
     },
     "dependencies": {
         "dotenv": "^16.3.1",
-        "nodemw": "github:TimXiedada/nodemw#51baedbec199cc8bf2d18b8566e6cca3f26bdb4c",
+        "nodemw": "^0.25.0",
         "province-city-china": "^7.1.0"
     },
     "keywords": [
