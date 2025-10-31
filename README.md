@@ -23,16 +23,16 @@
 
 1. 克隆仓库并进入项目根目录：
 
-    ```bash
-    git clone <repo-url>
-    cd wikifur-zh-events-update
-    ```
+   ```bash
+   git clone <repo-url>
+   cd wikifur-zh-events-update
+   ```
 
 2. 安装依赖：
 
-    ```bash
-    npm install
-    ```
+   ```bash
+   npm install
+   ```
 
 ## 配置（.env）
 
@@ -48,6 +48,7 @@ WIKIFUR_PASSWORD=your_wikifur_password
 ```
 
 说明：
+
 - 将示例值替换为真实凭据，值两侧不要加引号。
 - 严禁将 `.env` 提交到版本控制系统（必须在 .gitignore 中忽略）。
 
@@ -55,10 +56,10 @@ WIKIFUR_PASSWORD=your_wikifur_password
 
 `npm` 命令：
 
-- `npm run test-fcc`   测试与 FCC 的连通性及 API 凭证
-- `npm run get-wt`     生成 WikiText 并输出到控制台（不推送）
-- `npm run dry`        测试与 WikiFur 的连通性以及登录凭据（成功时只输出“`Error: In dry-run mode`”）
-- `npm run push`       将生成的 WikiText 推送到 WikiFur （成功时无输出）
+- `npm run test-fcc` 测试与 FCC 的连通性及 API 凭证
+- `npm run get-wt` 生成 WikiText 并输出到控制台（不推送）
+- `npm run dry` 测试与 WikiFur 的连通性以及登录凭据（成功时只输出“`Error: In dry-run mode`”）
+- `npm run push` 将生成的 WikiText 推送到 WikiFur （成功时无输出）
 
 ## 定时运行
 

@@ -6,32 +6,31 @@ For change records, please see [CHANGELOG](CHANGELOG).
 
 ## Features
 
-*   Fetch event data from FurryConsChina and generate a WikiText event list
-*   Supports local preview (get-wt) and direct push to WikiFur (push)
-*   Can be integrated with tools like cron, systemd.timer, or Windows Task Scheduler for scheduled synchronization
+- Fetch event data from FurryConsChina and generate a WikiText event list
+- Supports local preview (get-wt) and direct push to WikiFur (push)
+- Can be integrated with tools like cron, systemd.timer, or Windows Task Scheduler for scheduled synchronization
 
 ## Dependencies and Requirements
 
-*   Node.js (LTS version recommended)
-*   npm
-*   FCC API key (FEC\_API\_KEY)
-*   WikiFur login credentials (WIKIFUR\_USERNAME / WIKIFUR\_PASSWORD)
+- Node.js (LTS version recommended)
+- npm
+- FCC API key (FEC_API_KEY)
+- WikiFur login credentials (WIKIFUR_USERNAME / WIKIFUR_PASSWORD)
 
 ## Installation
 
 1.  Clone the repository and navigate to the project root directory:
-    
+
     ```bash
     git clone <repo-url>
     cd wikifur-zh-events-update
     ```
-    
+
 2.  Install dependencies:
-    
+
     ```bash
     npm install
     ```
-    
 
 ## Configuration (.env)
 
@@ -48,32 +47,32 @@ WIKIFUR_PASSWORD=your_wikifur_password
 
 Note:
 
-*   Replace the example values with actual credentials, do not add quotes around the values.
-*   Never commit `.env` to version control (must be ignored in .gitignore).
+- Replace the example values with actual credentials, do not add quotes around the values.
+- Never commit `.env` to version control (must be ignored in .gitignore).
 
 ## Usage
 
 `npm` command:
 
-*   `npm run test-fcc` to test connectivity with FCC and API credentials
-*   `npm run get-wt` generates WikiText and outputs to console (no push)
-*   `npm run dry` tests connectivity with WikiFur and login credentials (only "`Error: In dry-run mode`" will be shown on success)
-*   `npm run push` pushes generated WikiText to WikiFur (no output on success)
+- `npm run test-fcc` to test connectivity with FCC and API credentials
+- `npm run get-wt` generates WikiText and outputs to console (no push)
+- `npm run dry` tests connectivity with WikiFur and login credentials (only "`Error: In dry-run mode`" will be shown on success)
+- `npm run push` pushes generated WikiText to WikiFur (no output on success)
 
 ## Run on schedule
 
 The project can be added to the system's scheduled tasks as a script:
 
-*   cron or systemd.timer (Linux): Execute npm run push in the scheduled task
-*   Windows Task Scheduler: Create a scheduled task with the project root as the working directory and execute npm run push
+- cron or systemd.timer (Linux): Execute npm run push in the scheduled task
+- Windows Task Scheduler: Create a scheduled task with the project root as the working directory and execute npm run push
 
 Ensure the `.env` file in the runtime environment is available, or configure the corresponding credentials in the system-level environment variables.
 
 ## Precautions and Safety
 
-*   All credentials are considered sensitive information and should never be pushed to public repositories.
-*   It is recommended to create a minimal-permission Wiki bot account for the user running this tool.
-*   Use key management or CI/CD secret storage in production environments to enhance security.
+- All credentials are considered sensitive information and should never be pushed to public repositories.
+- It is recommended to create a minimal-permission Wiki bot account for the user running this tool.
+- Use key management or CI/CD secret storage in production environments to enhance security.
 
 ## Copyright Notice
 
