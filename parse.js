@@ -67,8 +67,8 @@ function ParseData(events) {
         event.name.includes(event.organization.name) ||
         event.name.includes(":") ||
         event.name.includes("：")
-          ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [${event.cnUrl} ${event.name}] [[${event.organization.name}|(+)]]}}`
-          : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [${event.cnUrl} ${event.organization.name}：${event.name}] [[${event.organization.name}|(+)]] }}`;
+          ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.name}]] [[${event.organization.name}|(+)]]}}`
+          : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.organization.name}：${event.name}]] [[${event.organization.name}|(+)]] }}`;
       // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
 
       const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|36px|link=|${scaleLabel[event.scale]}]]</span>`;

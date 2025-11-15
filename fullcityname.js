@@ -39,6 +39,14 @@ function FullCityName(cityName) {
     return `${mainlandCityProvince.name} ${mainlandCity.name}`;
   }
 
+  // 匹配台湾省县市
+  const taiwanCity = taiwanProvinceCitiesSC.find((c) =>
+    c.CityName.startsWith(cityName),
+  );
+  if (taiwanCity) {
+    return `台湾省 ${taiwanCity.CityName}`;
+  }
+  
   // 匹配区、县、县级市
   const mainlandCounty = area.find((a) => a.name.startsWith(cityName));
   if (mainlandCounty) {
@@ -51,13 +59,7 @@ function FullCityName(cityName) {
       return `${province.find((p) => p.province === mainlandCounty.province).name} ${city.find((c) => c.city === mainlandCounty.city && c.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
   }
 
-  // 匹配台湾省县市
-  const taiwanCity = taiwanProvinceCitiesSC.find((c) =>
-    c.CityName.startsWith(cityName),
-  );
-  if (taiwanCity) {
-    return `台湾省 ${taiwanCity.CityName}`;
-  }
+
 
   // 匹配省级行政区
   const mainlandProvince = province.find((p) => p.name.startsWith(cityName));
