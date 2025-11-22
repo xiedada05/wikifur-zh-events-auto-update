@@ -71,7 +71,7 @@ function ParseData(events) {
           : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.organization.name}：${event.name}]] [[${event.organization.name}|(+)]] }}`;
       // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
 
-      const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|32px|link=|${scaleLabel[event.scale]}]]</span>`;
+      const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|30px|link=|${scaleLabel[event.scale]}]]</span>`;
 
       output.push(
         `<li${style}>${dateRange}：${linkText}，${currentCity} ${icon} </li>`,
