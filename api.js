@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Xie Youtian. All Rights Reserved.
+// Copyright (c) 2025 Xie Youtian. All rights reserved.
 //
 // This source code is protected under international copyright law.  
 // All rights reserved and protected by the copyright holders.
