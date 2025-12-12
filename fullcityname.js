@@ -1,6 +1,6 @@
 // Copyright (c) 2025 Xie Youtian. All rights reserved.
 //
-// This source code is protected under international copyright law.  
+// This source code is protected under international copyright law.
 // All rights reserved and protected by the copyright holders.
 //
 // This file is confidential and only available to authorized individuals
@@ -49,7 +49,7 @@ function FullCityName(cityName) {
   if (taiwanCity) {
     return `台湾省 ${taiwanCity.CityName}`;
   }
-  
+
   // 匹配区、县、县级市
   const mainlandCounty = area.find((a) => a.name.startsWith(cityName));
   if (mainlandCounty) {
@@ -61,8 +61,6 @@ function FullCityName(cityName) {
     else
       return `${province.find((p) => p.province === mainlandCounty.province).name} ${city.find((c) => c.city === mainlandCounty.city && c.province === mainlandCounty.province).name} ${mainlandCounty.name}`;
   }
-
-
 
   // 匹配省级行政区
   const mainlandProvince = province.find((p) => p.name.startsWith(cityName));

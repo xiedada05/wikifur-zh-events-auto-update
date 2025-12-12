@@ -1,6 +1,6 @@
 // Copyright (c) 2025 Xie Youtian. All rights reserved.
 //
-// This source code is protected under international copyright law.  
+// This source code is protected under international copyright law.
 // All rights reserved and protected by the copyright holders.
 //
 // This file is confidential and only available to authorized individuals
@@ -67,11 +67,12 @@ function ParseData(events) {
             : `${formatDate(start)}-${end.getUTCFullYear()}年${formatDate(end)}`;
 
       const linkText =
-        event.name.includes(event.organization.name) ||
-        event.name.includes(":") ||
-        event.name.includes("：")
+        event.name.includes(event.organization.name) 
+        // ||
+        // event.name.includes(":") ||
+        // event.name.includes("：")
           ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.name}]] [[${event.organization.name}|(+)]]}}`
-          : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.organization.name}：${event.name}]] [[${event.organization.name}|(+)]] }}`;
+          : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name.replace("：","•")}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.organization.name}：${event.name.replace("：","•")}]] [[${event.organization.name}|(+)]] }}`;
       // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
 
       const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|24px|link=|${scaleLabel[event.scale]}]]</span>`;
