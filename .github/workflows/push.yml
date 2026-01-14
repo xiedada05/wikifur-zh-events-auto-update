@@ -24,6 +24,8 @@ jobs:
       FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
       WIKIFUR_USERNAME: ${{ secrets.WIKIFUR_USERNAME }}
       WIKIFUR_PASSWORD: ${{ secrets.WIKIFUR_PASSWORD }}
+      WIKIFUR_DOMAIN: ${{ vars.WIKIFUR_DOMAIN }}
+      WIKIFUR_ENDPOINT_PATH: ${{ vars.WIKIFUR_ENDPOINT_PATH }}
 
     steps:
       - uses: actions/checkout@v4

@@ -66,14 +66,17 @@ function ParseData(events) {
             ? `${formatDate(start)}-${formatDate(end)}`
             : `${formatDate(start)}-${end.getUTCFullYear()}年${formatDate(end)}`;
 
-      const linkText =
-        event.name.includes(event.organization.name) 
-        // ||
-        // event.name.includes(":") ||
-        // event.name.includes("：")
-          ? `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.name}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.name}]] [[${event.organization.name}|(+)]]}}`
-          : `{{#ifexist: ${event.organization.name} | [[${event.organization.name}|${event.organization.name}：${event.name.replace("：","•")}]] | [[fcc:${event.organization.slug}/${event.slug}|${event.organization.name}：${event.name.replace("：","•")}]] [[${event.organization.name}|(+)]] }}`;
-      // : `[[${event.organization.name}|${event.organization.name}：${event.name}]]`;
+      // 提取公共部分，提高可读性
+      const orgName = event.organization.name;
+      const fccLink = `fcc:${event.organization.slug}/${event.slug}`;
+
+      // 确定显示文本
+      const displayName = event.name.includes(orgName)
+        ? event.name
+        : `${orgName}：${event.name.replaceAll("：", "•")}`;
+
+      // 生成链接
+      const linkText = `{{#ifexist: ${orgName} | [[${orgName}|${displayName}]] | [[${fccLink}|${displayName}]] [[${orgName}|(+)]]}}`;
 
       const icon = `<span style="float:right;">[[File:${event.scale}.png|frameless|24px|link=|${scaleLabel[event.scale]}]]</span>`;
 

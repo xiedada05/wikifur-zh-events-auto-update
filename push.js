@@ -19,8 +19,8 @@ const { GetData } = require("./api.js");
 // pass configuration object
 var client = new bot({
   protocol: "http",
-  server: "zh.wikifur.com",
-  path: "/w",
+  server: process.env.WIKIFUR_DOMAIN,
+  path: process.env.WIKIFUR_ENDPOINT_PATH,
   debug: false,
   dryRun: process.argv.includes("dry") ? true : false,
 });
